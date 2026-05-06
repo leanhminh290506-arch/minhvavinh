@@ -1,6 +1,5 @@
 using System.Runtime.InteropServices;
 using System;
-using QuanLyHoSoBenhNhan.DAO;
 using System.Collections.Generic;
 using QuanLyHoSoBenhNhan.BUS;
 using QuanLyHoSoBenhNhan.DTO;
@@ -40,11 +39,12 @@ namespace QuanLyHoSoBenhNhan
             // Form chỉ gọi duy nhất 1 hàm của BUS
             NguoiDungDTO NguoiDung = bus.DangNhap(username, password, out message);
 
-            if(NguoiDung != null)
+            if (NguoiDung != null)
             {
                 fMain formMain = new fMain(NguoiDung);
                 this.Hide();
                 formMain.ShowDialog();
+                txtPassword.Clear();
                 this.Show();
             }
             else
@@ -70,6 +70,14 @@ namespace QuanLyHoSoBenhNhan
             {
                 txtPassword.UseSystemPasswordChar = true;
             }
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            fCheckemail checkemail = new fCheckemail();
+            this.Hide();
+            checkemail.ShowDialog();
+            this.Show();
         }
     }
 }

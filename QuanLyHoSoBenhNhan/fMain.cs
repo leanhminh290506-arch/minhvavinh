@@ -137,8 +137,6 @@ namespace QuanLyHoSoBenhNhan
             if (result == DialogResult.Yes)
             {
                 this.Close();
-                fLogin loginForm = new fLogin();
-                loginForm.Show();
             }
         }
 
@@ -150,6 +148,12 @@ namespace QuanLyHoSoBenhNhan
         private void NameUser()
         {
             lblUser.Text = acount.HoTen;
+        }
+
+        private void btnDoiMK_Click(object sender, EventArgs e)
+        {
+            fDoiMatKhau doiMatKhau = new fDoiMatKhau();
+            doiMatKhau.ShowDialog();
         }
     }
 }

@@ -21,15 +21,16 @@ namespace QuanLyHoSoBenhNhan.DAO
             using (SqlConnection con = new SqlConnection(connectionstring))
             {
                 string query = @"INSERT INTO BenhNhan (HoTen, GioiTinh, NgaySinh, SoDienThoai, DiaChi, TienSuBenh, NgayTao) 
-                                 VALUES (@HoTen, @GioiTinh, @NgaySinh, @SoDienThoai, @DiaChi, @TienSuBenh, @NgayTao)";
+                                 VALUES (@HoTen, @GioiTinh, @NgaySinh, @SoDienThoai, @DiaChi, @TienSuBenh, @NgayTao);
+                                    SELECT SCOPE_IDENTITY()"; // Lấy ID vừa mới chèn
                 SqlCommand cmd = new SqlCommand(query, con);
-                cmd.Parameters.AddWithValue("@HoTen", benhNhan.HoTen ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@GioiTinh", benhNhan.GioiTinh ?? (object)DBNull.Value);
+                cmd.Parameters.AddWithValue("@HoTen", benhNhan.HoTen);
+                cmd.Parameters.AddWithValue("@GioiTinh", benhNhan.GioiTinh);
                 cmd.Parameters.AddWithValue("@NgaySinh", benhNhan.NgaySinh);
-                cmd.Parameters.AddWithValue("@SoDienThoai", benhNhan.SoDienThoai ?? (object)DBNull.Value);
+                cmd.Parameters.AddWithValue("@SoDienThoai", benhNhan.SoDienThoai);
                 cmd.Parameters.AddWithValue("@DiaChi", benhNhan.DiaChi ?? (object)DBNull.Value);
                 cmd.Parameters.AddWithValue("@TienSuBenh", benhNhan.TienSuBenh ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@NgayTao", benhNhan.NgayKham == DateTime.MinValue ? DateTime.Now : benhNhan.NgayKham);
+                cmd.Parameters.AddWithValue("@NgayTao", benhNhan.NgayKham);
 
                 con.Open();
                 object result = cmd.ExecuteScalar();
@@ -46,10 +47,10 @@ namespace QuanLyHoSoBenhNhan.DAO
                                  WHERE MaSoBenhNhan = @MaSoBenhNhan";
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@MaSoBenhNhan", benhNhan.MaSoBenhNhan);
-                cmd.Parameters.AddWithValue("@HoTen", benhNhan.HoTen ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@GioiTinh", benhNhan.GioiTinh ?? (object)DBNull.Value);
+                cmd.Parameters.AddWithValue("@HoTen", benhNhan.HoTen);
+                cmd.Parameters.AddWithValue("@GioiTinh", benhNhan.GioiTinh);
                 cmd.Parameters.AddWithValue("@NgaySinh", benhNhan.NgaySinh);
-                cmd.Parameters.AddWithValue("@SoDienThoai", benhNhan.SoDienThoai ?? (object)DBNull.Value);
+                cmd.Parameters.AddWithValue("@SoDienThoai", benhNhan.SoDienThoai);
                 cmd.Parameters.AddWithValue("@DiaChi", benhNhan.DiaChi ?? (object)DBNull.Value);
                 cmd.Parameters.AddWithValue("@TienSuBenh", benhNhan.TienSuBenh ?? (object)DBNull.Value);
 

@@ -18,7 +18,6 @@ namespace QuanLyHoSoBenhNhan.BUS
                     benhNhan.NgayKham = DateTime.Now;
 
                 string maSinh = dao.Insert(benhNhan);   // DAO dùng OUTPUT INSERTED
-                if (maSinh == null) return false;
 
                 benhNhan.MaSoBenhNhan = maSinh;          // cập nhật DTO để UI hiển thị
                 return true;

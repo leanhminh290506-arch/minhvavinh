@@ -44,7 +44,7 @@
             flowLayoutPanel1 = new FlowLayoutPanel();
             btnUser = new Guna.UI2.WinForms.Guna2Button();
             mnusUser = new Guna.UI2.WinForms.Guna2ContextMenuStrip();
-            thôngTinCáNhânToolStripMenuItem = new ToolStripMenuItem();
+            btnDoiMK = new ToolStripMenuItem();
             btnDangxuat = new ToolStripMenuItem();
             lblUser = new Label();
             label2 = new Label();
@@ -119,7 +119,7 @@
             // mnusUser
             // 
             mnusUser.ImageScalingSize = new Size(20, 20);
-            mnusUser.Items.AddRange(new ToolStripItem[] { thôngTinCáNhânToolStripMenuItem, btnDangxuat });
+            mnusUser.Items.AddRange(new ToolStripItem[] { btnDoiMK, btnDangxuat });
             mnusUser.Name = "guna2ContextMenuStrip1";
             mnusUser.RenderStyle.ArrowColor = Color.FromArgb(151, 143, 255);
             mnusUser.RenderStyle.BorderColor = Color.Gainsboro;
@@ -130,18 +130,19 @@
             mnusUser.RenderStyle.SelectionForeColor = Color.White;
             mnusUser.RenderStyle.SeparatorColor = Color.Gainsboro;
             mnusUser.RenderStyle.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
-            mnusUser.Size = new Size(197, 52);
+            mnusUser.Size = new Size(211, 80);
             // 
-            // thôngTinCáNhânToolStripMenuItem
+            // btnDoiMK
             // 
-            thôngTinCáNhânToolStripMenuItem.Name = "thôngTinCáNhânToolStripMenuItem";
-            thôngTinCáNhânToolStripMenuItem.Size = new Size(196, 24);
-            thôngTinCáNhânToolStripMenuItem.Text = "Thông tin cá nhân";
+            btnDoiMK.Name = "btnDoiMK";
+            btnDoiMK.Size = new Size(210, 24);
+            btnDoiMK.Text = "Đổi mật khẩu";
+            btnDoiMK.Click += btnDoiMK_Click;
             // 
             // btnDangxuat
             // 
             btnDangxuat.Name = "btnDangxuat";
-            btnDangxuat.Size = new Size(196, 24);
+            btnDangxuat.Size = new Size(210, 24);
             btnDangxuat.Text = "Đăng xuất";
             btnDangxuat.Click += btnDangxuat_Click;
             // 
@@ -377,7 +378,7 @@
         private Panel pnlMain;
         private Guna.UI2.WinForms.Guna2Button btnUser;
         private Guna.UI2.WinForms.Guna2ContextMenuStrip mnusUser;
-        private ToolStripMenuItem thôngTinCáNhânToolStripMenuItem;
+        private ToolStripMenuItem btnDoiMK;
         private ToolStripMenuItem btnDangxuat;
         private Label lblUser;
         private FlowLayoutPanel flowLayoutPanel1;

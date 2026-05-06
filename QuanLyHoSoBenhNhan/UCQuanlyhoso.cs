@@ -35,30 +35,5 @@ namespace QuanLyHoSoBenhNhan
                 // btnTimkiem.PerformClick();
             }
         }
-
-        private void btnThem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnLuu_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnHuy_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnLammoi_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void dgvDanhsachhoso_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
     }
 }
