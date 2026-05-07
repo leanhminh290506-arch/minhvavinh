@@ -71,7 +71,7 @@ namespace QuanLyHoSoBenhNhan.DAO
                 return count > 0;
             }
         }
-        public DataTable GetHoSoByMaSoBenhNhan(string maSoBenhNhan)
+        public DataTable GetHoSo(string maSoBenhNhan)
         {
             DataTable dt = new DataTable();
             using (SqlConnection con = new SqlConnection(connectionstring))
@@ -81,6 +81,24 @@ namespace QuanLyHoSoBenhNhan.DAO
                                  JOIN BenhNhan b ON h.MaBenhNhan = b.MaBenhNhan
                                  WHERE b.MaSoBenhNhan = @MaSoBenhNhan
                                  ORDER BY h.NgayThamKham DESC";
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@MaSoBenhNhan", maSoBenhNhan);
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                da.Fill(dt);
+            }
+            return dt;
+        }
+
+        public DataTable GetCaKham(string maSoBenhNhan)
+        {
+            DataTable dt = new DataTable();
+            using (SqlConnection con = new SqlConnection(connectionstring))
+            {
+                string query = @"SELECT l.MaCaKham as [Mã Ca Khám], l.NgayKham as [Ngày Khám]
+                                 FROM LichHen l
+                                 JOIN BenhNhan b ON l.MaBenhNhan = b.MaBenhNhan
+                                 WHERE b.MaSoBenhNhan = @MaSoBenhNhan
+                                 ORDER BY l.NgayKham DESC";
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.AddWithValue("@MaSoBenhNhan", maSoBenhNhan);
                 SqlDataAdapter da = new SqlDataAdapter(cmd);

@@ -104,8 +104,6 @@
             panel8 = new Panel();
             tableLayoutPanel1 = new TableLayoutPanel();
             panel11 = new Panel();
-            comboBox1 = new ComboBox();
-            label5 = new Label();
             panel9 = new Panel();
             textBox2 = new TextBox();
             label4 = new Label();
@@ -124,6 +122,7 @@
             panel17 = new Panel();
             btnLammoi = new Button();
             button2 = new Button();
+            btnInDS = new Button();
             panel1.SuspendLayout();
             panel3.SuspendLayout();
             panel5.SuspendLayout();
@@ -167,8 +166,7 @@
             panel9.SuspendLayout();
             panel12.SuspendLayout();
             panel13.SuspendLayout();
-            panel14.SuspendLayout();
-            panel15.SuspendLayout();
+            panel16.SuspendLayout();
             panel17.SuspendLayout();
             SuspendLayout();
             // 
@@ -854,7 +852,7 @@
             // button8
             // 
             button8.FlatStyle = FlatStyle.Flat;
-            button8.Location = new Point(282, 2);
+            button8.Location = new Point(281, 2);
             button8.Name = "button8";
             button8.Size = new Size(75, 27);
             button8.TabIndex = 8;
@@ -866,7 +864,7 @@
             button7.BackColor = Color.FromArgb(0, 123, 255);
             button7.FlatStyle = FlatStyle.Flat;
             button7.ForeColor = Color.White;
-            button7.Location = new Point(201, 3);
+            button7.Location = new Point(201, 2);
             button7.Name = "button7";
             button7.Size = new Size(75, 27);
             button7.TabIndex = 7;
@@ -878,7 +876,7 @@
             button6.BackColor = Color.FromArgb(40, 167, 69);
             button6.FlatStyle = FlatStyle.Flat;
             button6.ForeColor = Color.White;
-            button6.Location = new Point(120, 3);
+            button6.Location = new Point(120, 2);
             button6.Margin = new Padding(3, 2, 3, 2);
             button6.Name = "button6";
             button6.Size = new Size(75, 27);
@@ -897,6 +895,7 @@
             // 
             // panel2
             // 
+            panel2.Controls.Add(btnInDS);
             panel2.Controls.Add(label18);
             panel2.Controls.Add(panel8);
             panel2.Dock = DockStyle.Top;
@@ -953,33 +952,14 @@
             // 
             // panel11
             // 
-            panel11.Controls.Add(comboBox1);
-            panel11.Controls.Add(label5);
+            panel11.Controls.Add(dateTimePicker1);
+            panel11.Controls.Add(label6);
             panel11.Dock = DockStyle.Fill;
             panel11.Location = new Point(465, 2);
             panel11.Margin = new Padding(3, 2, 3, 2);
             panel11.Name = "panel11";
             panel11.Size = new Size(225, 34);
             panel11.TabIndex = 2;
-            // 
-            // comboBox1
-            // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(82, 10);
-            comboBox1.Margin = new Padding(3, 2, 3, 2);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(140, 23);
-            comboBox1.TabIndex = 2;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label5.Location = new Point(6, 13);
-            label5.Name = "label5";
-            label5.Size = new Size(70, 19);
-            label5.TabIndex = 1;
-            label5.Text = "Trạng thái";
             // 
             // panel9
             // 
@@ -1059,8 +1039,6 @@
             // 
             // panel14
             // 
-            panel14.Controls.Add(dateTimePicker1);
-            panel14.Controls.Add(label6);
             panel14.Dock = DockStyle.Fill;
             panel14.Location = new Point(696, 2);
             panel14.Margin = new Padding(3, 2, 3, 2);
@@ -1070,7 +1048,7 @@
             // 
             // dateTimePicker1
             // 
-            dateTimePicker1.Location = new Point(80, 10);
+            dateTimePicker1.Location = new Point(76, 11);
             dateTimePicker1.Margin = new Padding(3, 2, 3, 2);
             dateTimePicker1.Name = "dateTimePicker1";
             dateTimePicker1.Size = new Size(146, 23);
@@ -1080,7 +1058,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label6.Location = new Point(3, 13);
+            label6.Location = new Point(3, 14);
             label6.Name = "label6";
             label6.Size = new Size(58, 19);
             label6.TabIndex = 1;
@@ -1088,8 +1066,6 @@
             // 
             // panel15
             // 
-            panel15.Controls.Add(dateTimePicker2);
-            panel15.Controls.Add(label7);
             panel15.Dock = DockStyle.Fill;
             panel15.Location = new Point(696, 40);
             panel15.Margin = new Padding(3, 2, 3, 2);
@@ -1099,7 +1075,7 @@
             // 
             // dateTimePicker2
             // 
-            dateTimePicker2.Location = new Point(80, 8);
+            dateTimePicker2.Location = new Point(76, 7);
             dateTimePicker2.Margin = new Padding(3, 2, 3, 2);
             dateTimePicker2.Name = "dateTimePicker2";
             dateTimePicker2.Size = new Size(146, 23);
@@ -1109,7 +1085,7 @@
             // 
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label7.Location = new Point(3, 8);
+            label7.Location = new Point(0, 10);
             label7.Name = "label7";
             label7.Size = new Size(68, 19);
             label7.TabIndex = 1;
@@ -1117,6 +1093,8 @@
             // 
             // panel16
             // 
+            panel16.Controls.Add(dateTimePicker2);
+            panel16.Controls.Add(label7);
             panel16.Dock = DockStyle.Fill;
             panel16.Location = new Point(465, 40);
             panel16.Margin = new Padding(3, 2, 3, 2);
@@ -1156,6 +1134,19 @@
             button2.TabIndex = 1;
             button2.Text = "🔍Tìm kiếm";
             button2.UseVisualStyleBackColor = false;
+            // 
+            // btnInDS
+            // 
+            btnInDS.Anchor = AnchorStyles.Right;
+            btnInDS.BackColor = Color.LightBlue;
+            btnInDS.FlatStyle = FlatStyle.Flat;
+            btnInDS.Location = new Point(838, 0);
+            btnInDS.Margin = new Padding(3, 2, 3, 2);
+            btnInDS.Name = "btnInDS";
+            btnInDS.Size = new Size(86, 27);
+            btnInDS.TabIndex = 6;
+            btnInDS.Text = "🖨 Xuất Excel";
+            btnInDS.UseVisualStyleBackColor = false;
             // 
             // UCQuanlyhoso
             // 
@@ -1225,10 +1216,8 @@
             panel12.PerformLayout();
             panel13.ResumeLayout(false);
             panel13.PerformLayout();
-            panel14.ResumeLayout(false);
-            panel14.PerformLayout();
-            panel15.ResumeLayout(false);
-            panel15.PerformLayout();
+            panel16.ResumeLayout(false);
+            panel16.PerformLayout();
             panel17.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -1250,8 +1239,6 @@
         private Panel panel8;
         private TableLayoutPanel tableLayoutPanel1;
         private Panel panel11;
-        private ComboBox comboBox1;
-        private Label label5;
         private Panel panel9;
         private TextBox textBox2;
         private Label label4;
@@ -1334,5 +1321,6 @@
         private Button button6;
         private TextBox txtMaHS;
         private ComboBox cbxGioitinh;
+        private Button btnInDS;
     }
 }

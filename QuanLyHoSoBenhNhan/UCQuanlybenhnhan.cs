@@ -67,6 +67,7 @@ namespace QuanLyHoSoBenhNhan
             txtDiachi.Clear();
             txtTiensubenh.Clear();
             dgvDsHoSo.DataSource = null;
+            dgvDsCaKham.DataSource = null;
         }
 
         // ═══════════════════════════════════════════════════════
@@ -82,7 +83,7 @@ namespace QuanLyHoSoBenhNhan
                     txtTimkiem.Text.Trim(),
                     dtpTungay.Value,
                     dtpDenngay.Value);
-                
+
                 lblTongBN.Text = $"Tổng số: {dt.Rows.Count} bệnh nhân";
                 dgvBenhnhan.DataSource = dt;
             }
@@ -244,7 +245,7 @@ namespace QuanLyHoSoBenhNhan
             if (string.IsNullOrEmpty(txtChitietBN.Text.Trim()))
             {
                 MessageBox.Show(
-                    "Chưa chọn bệnh nhân nào để cập nhật!\n","Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    "Chưa chọn bệnh nhân nào để cập nhật!\n", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -349,7 +350,10 @@ namespace QuanLyHoSoBenhNhan
                 dtpNgayKham.Value = ngayKham;
 
             if (!string.IsNullOrEmpty(txtChitietBN.Text))
-                dgvDsHoSo.DataSource = bus.GetHoSoByMaSoBenhNhan(txtChitietBN.Text);
+                dgvDsHoSo.DataSource = bus.GetHoSo(txtChitietBN.Text);
+
+            if(!string.IsNullOrEmpty(txtChitietBN.Text))
+                dgvDsCaKham.DataSource = bus.GetCaKham(txtChitietBN.Text);
         }
 
         private void dgvBenhnhan_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)

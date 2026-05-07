@@ -39,10 +39,12 @@
             tableLayoutPanel2 = new TableLayoutPanel();
             panel20 = new Panel();
             txtMaBN = new TextBox();
-            label8 = new Label();
-            panel21 = new Panel();
-            txtMaCK = new TextBox();
             label9 = new Label();
+            panel21 = new Panel();
+            txtStt = new TextBox();
+            label16 = new Label();
+            txtMaCK = new TextBox();
+            label8 = new Label();
             panel22 = new Panel();
             cbxGioitinh = new ComboBox();
             dtpNgaykham = new DateTimePicker();
@@ -58,13 +60,17 @@
             txtTrangthai = new TextBox();
             label14 = new Label();
             panel26 = new Panel();
+            label17 = new Label();
+            txtGhichu = new TextBox();
             panel18 = new Panel();
+            btnThem = new Button();
             button5 = new Button();
             btnLuu = new Button();
             panel17 = new Panel();
             label15 = new Label();
             panel3 = new Panel();
             panel2 = new Panel();
+            btnInDS = new Button();
             label1 = new Label();
             panel6 = new Panel();
             tableLayoutPanel1 = new TableLayoutPanel();
@@ -89,12 +95,6 @@
             panel13 = new Panel();
             button1 = new Button();
             button2 = new Button();
-            label16 = new Label();
-            txtStt = new TextBox();
-            txtGhichu = new TextBox();
-            label17 = new Label();
-            btnInDS = new Button();
-            btnThem = new Button();
             panel1.SuspendLayout();
             panel4.SuspendLayout();
             panel7.SuspendLayout();
@@ -253,15 +253,15 @@
             txtMaBN.Size = new Size(118, 23);
             txtMaBN.TabIndex = 1;
             // 
-            // label8
+            // label9
             // 
-            label8.AutoSize = true;
-            label8.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label8.Location = new Point(3, 13);
-            label8.Name = "label8";
-            label8.Size = new Size(79, 17);
-            label8.TabIndex = 0;
-            label8.Text = "Mã ca khám";
+            label9.AutoSize = true;
+            label9.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label9.Location = new Point(3, 11);
+            label9.Name = "label9";
+            label9.Size = new Size(92, 17);
+            label9.TabIndex = 0;
+            label9.Text = "Mã bệnh nhân";
             // 
             // panel21
             // 
@@ -275,6 +275,23 @@
             panel21.Size = new Size(370, 39);
             panel21.TabIndex = 1;
             // 
+            // txtStt
+            // 
+            txtStt.Location = new Point(315, 7);
+            txtStt.Name = "txtStt";
+            txtStt.Size = new Size(43, 23);
+            txtStt.TabIndex = 3;
+            // 
+            // label16
+            // 
+            label16.AutoSize = true;
+            label16.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label16.Location = new Point(247, 13);
+            label16.Name = "label16";
+            label16.Size = new Size(62, 17);
+            label16.TabIndex = 2;
+            label16.Text = "Số thứ tự";
+            // 
             // txtMaCK
             // 
             txtMaCK.Location = new Point(109, 7);
@@ -282,15 +299,15 @@
             txtMaCK.Size = new Size(118, 23);
             txtMaCK.TabIndex = 1;
             // 
-            // label9
+            // label8
             // 
-            label9.AutoSize = true;
-            label9.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label9.Location = new Point(3, 11);
-            label9.Name = "label9";
-            label9.Size = new Size(92, 17);
-            label9.TabIndex = 0;
-            label9.Text = "Mã bệnh nhân";
+            label8.AutoSize = true;
+            label8.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label8.Location = new Point(3, 13);
+            label8.Name = "label8";
+            label8.Size = new Size(79, 17);
+            label8.TabIndex = 0;
+            label8.Text = "Mã ca khám";
             // 
             // panel22
             // 
@@ -430,6 +447,23 @@
             panel26.Size = new Size(370, 41);
             panel26.TabIndex = 6;
             // 
+            // label17
+            // 
+            label17.AutoSize = true;
+            label17.Location = new Point(3, 15);
+            label17.Name = "label17";
+            label17.Size = new Size(48, 15);
+            label17.TabIndex = 4;
+            label17.Text = "Ghi chú";
+            // 
+            // txtGhichu
+            // 
+            txtGhichu.Location = new Point(109, 7);
+            txtGhichu.Multiline = true;
+            txtGhichu.Name = "txtGhichu";
+            txtGhichu.Size = new Size(202, 38);
+            txtGhichu.TabIndex = 0;
+            // 
             // panel18
             // 
             panel18.Controls.Add(btnThem);
@@ -440,6 +474,19 @@
             panel18.Name = "panel18";
             panel18.Size = new Size(378, 34);
             panel18.TabIndex = 1;
+            // 
+            // btnThem
+            // 
+            btnThem.BackColor = Color.FromArgb(40, 167, 69);
+            btnThem.FlatStyle = FlatStyle.Flat;
+            btnThem.ForeColor = Color.White;
+            btnThem.Location = new Point(138, 4);
+            btnThem.Margin = new Padding(3, 2, 3, 2);
+            btnThem.Name = "btnThem";
+            btnThem.Size = new Size(75, 27);
+            btnThem.TabIndex = 7;
+            btnThem.Text = "➕Thêm";
+            btnThem.UseVisualStyleBackColor = false;
             // 
             // button5
             // 
@@ -503,6 +550,19 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(927, 104);
             panel2.TabIndex = 0;
+            // 
+            // btnInDS
+            // 
+            btnInDS.Anchor = AnchorStyles.Right;
+            btnInDS.BackColor = Color.LightBlue;
+            btnInDS.FlatStyle = FlatStyle.Flat;
+            btnInDS.Location = new Point(837, 0);
+            btnInDS.Margin = new Padding(3, 2, 3, 2);
+            btnInDS.Name = "btnInDS";
+            btnInDS.Size = new Size(86, 27);
+            btnInDS.TabIndex = 5;
+            btnInDS.Text = "🖨 Xuất Excel";
+            btnInDS.UseVisualStyleBackColor = false;
             // 
             // label1
             // 
@@ -754,65 +814,6 @@
             button2.TabIndex = 1;
             button2.Text = "🔍Tìm kiếm";
             button2.UseVisualStyleBackColor = false;
-            // 
-            // label16
-            // 
-            label16.AutoSize = true;
-            label16.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label16.Location = new Point(247, 13);
-            label16.Name = "label16";
-            label16.Size = new Size(62, 17);
-            label16.TabIndex = 2;
-            label16.Text = "Số thứ tự";
-            // 
-            // txtStt
-            // 
-            txtStt.Location = new Point(315, 7);
-            txtStt.Name = "txtStt";
-            txtStt.Size = new Size(43, 23);
-            txtStt.TabIndex = 3;
-            // 
-            // txtGhichu
-            // 
-            txtGhichu.Location = new Point(109, 7);
-            txtGhichu.Multiline = true;
-            txtGhichu.Name = "txtGhichu";
-            txtGhichu.Size = new Size(202, 38);
-            txtGhichu.TabIndex = 0;
-            // 
-            // label17
-            // 
-            label17.AutoSize = true;
-            label17.Location = new Point(3, 15);
-            label17.Name = "label17";
-            label17.Size = new Size(48, 15);
-            label17.TabIndex = 4;
-            label17.Text = "Ghi chú";
-            // 
-            // btnInDS
-            // 
-            btnInDS.Anchor = AnchorStyles.Right;
-            btnInDS.FlatStyle = FlatStyle.Flat;
-            btnInDS.Location = new Point(848, 0);
-            btnInDS.Margin = new Padding(3, 2, 3, 2);
-            btnInDS.Name = "btnInDS";
-            btnInDS.Size = new Size(75, 27);
-            btnInDS.TabIndex = 5;
-            btnInDS.Text = "Xuất Excel";
-            btnInDS.UseVisualStyleBackColor = true;
-            // 
-            // btnThem
-            // 
-            btnThem.BackColor = Color.FromArgb(40, 167, 69);
-            btnThem.FlatStyle = FlatStyle.Flat;
-            btnThem.ForeColor = Color.White;
-            btnThem.Location = new Point(138, 4);
-            btnThem.Margin = new Padding(3, 2, 3, 2);
-            btnThem.Name = "btnThem";
-            btnThem.Size = new Size(75, 27);
-            btnThem.TabIndex = 7;
-            btnThem.Text = "➕Thêm";
-            btnThem.UseVisualStyleBackColor = false;
             // 
             // UCQuanlycakham
             // 

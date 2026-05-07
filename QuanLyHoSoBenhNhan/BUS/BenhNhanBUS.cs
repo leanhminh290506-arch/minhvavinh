@@ -33,9 +33,14 @@ namespace QuanLyHoSoBenhNhan.BUS
             }
         }
 
-        public System.Data.DataTable GetHoSoByMaSoBenhNhan(string maSoBenhNhan)
+        public System.Data.DataTable GetHoSo(string maSoBenhNhan)
         {
-            return dao.GetHoSoByMaSoBenhNhan(maSoBenhNhan);
+            return dao.GetHoSo(maSoBenhNhan);
+        }
+
+        public System.Data.DataTable GetCaKham(string maSoBenhNhan)
+        {
+            return dao.GetCaKham(maSoBenhNhan);
         }
 
         public System.Data.DataTable SearchBenhNhan(string maBN, string tuKhoa, DateTime tuNgay, DateTime denNgay)
