@@ -208,7 +208,7 @@
             panel6.Dock = DockStyle.Fill;
             panel6.Location = new Point(0, 0);
             panel6.Name = "panel6";
-            panel6.Size = new Size(927, 383);
+            panel6.Size = new Size(927, 379);
             panel6.TabIndex = 3;
             // 
             // pnlLeft
@@ -218,7 +218,7 @@
             pnlLeft.Dock = DockStyle.Fill;
             pnlLeft.Location = new Point(0, 0);
             pnlLeft.Name = "pnlLeft";
-            pnlLeft.Size = new Size(549, 383);
+            pnlLeft.Size = new Size(549, 379);
             pnlLeft.TabIndex = 1;
             // 
             // panel21
@@ -227,7 +227,7 @@
             panel21.Dock = DockStyle.Fill;
             panel21.Location = new Point(0, 26);
             panel21.Name = "panel21";
-            panel21.Size = new Size(549, 357);
+            panel21.Size = new Size(549, 353);
             panel21.TabIndex = 1;
             // 
             // tableLayoutPanel5
@@ -244,7 +244,7 @@
             tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 70F));
             tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 5F));
             tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            tableLayoutPanel5.Size = new Size(549, 357);
+            tableLayoutPanel5.Size = new Size(549, 353);
             tableLayoutPanel5.TabIndex = 0;
             // 
             // dgvDanhsachhoso
@@ -255,7 +255,7 @@
             dgvDanhsachhoso.Location = new Point(3, 3);
             dgvDanhsachhoso.Name = "dgvDanhsachhoso";
             dgvDanhsachhoso.RowHeadersWidth = 51;
-            dgvDanhsachhoso.Size = new Size(543, 243);
+            dgvDanhsachhoso.Size = new Size(543, 241);
             dgvDanhsachhoso.TabIndex = 0;
             // 
             // dgvDonthuoc
@@ -263,10 +263,10 @@
             dgvDonthuoc.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvDonthuoc.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvDonthuoc.Dock = DockStyle.Fill;
-            dgvDonthuoc.Location = new Point(3, 269);
+            dgvDonthuoc.Location = new Point(3, 267);
             dgvDonthuoc.Name = "dgvDonthuoc";
             dgvDonthuoc.RowHeadersWidth = 51;
-            dgvDonthuoc.Size = new Size(543, 85);
+            dgvDonthuoc.Size = new Size(543, 83);
             dgvDonthuoc.TabIndex = 1;
             // 
             // label21
@@ -274,7 +274,7 @@
             label21.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label21.AutoSize = true;
             label21.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label21.Location = new Point(3, 249);
+            label21.Location = new Point(3, 247);
             label21.Name = "label21";
             label21.Size = new Size(131, 17);
             label21.TabIndex = 2;
@@ -305,7 +305,7 @@
             pnlRight.Dock = DockStyle.Right;
             pnlRight.Location = new Point(549, 0);
             pnlRight.Name = "pnlRight";
-            pnlRight.Size = new Size(378, 383);
+            pnlRight.Size = new Size(378, 379);
             pnlRight.TabIndex = 0;
             // 
             // panel23
@@ -315,7 +315,7 @@
             panel23.Dock = DockStyle.Fill;
             panel23.Location = new Point(0, 0);
             panel23.Name = "panel23";
-            panel23.Size = new Size(378, 383);
+            panel23.Size = new Size(378, 379);
             panel23.TabIndex = 2;
             // 
             // tabControl1
@@ -326,7 +326,7 @@
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(376, 381);
+            tabControl1.Size = new Size(376, 377);
             tabControl1.TabIndex = 0;
             // 
             // tabThongtinhoso
@@ -335,8 +335,8 @@
             tabThongtinhoso.Controls.Add(panel22);
             tabThongtinhoso.Location = new Point(4, 24);
             tabThongtinhoso.Name = "tabThongtinhoso";
-            tabThongtinhoso.Padding = new Padding(3, 3, 3, 3);
-            tabThongtinhoso.Size = new Size(368, 353);
+            tabThongtinhoso.Padding = new Padding(3);
+            tabThongtinhoso.Size = new Size(368, 349);
             tabThongtinhoso.TabIndex = 0;
             tabThongtinhoso.Text = "Thông tin hồ sơ";
             tabThongtinhoso.UseVisualStyleBackColor = true;
@@ -348,7 +348,7 @@
             panel22.Dock = DockStyle.Fill;
             panel22.Location = new Point(3, 3);
             panel22.Name = "panel22";
-            panel22.Size = new Size(360, 345);
+            panel22.Size = new Size(360, 341);
             panel22.TabIndex = 1;
             // 
             // tableLayoutPanel2
@@ -378,7 +378,7 @@
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 9.302326F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 16.27907F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel2.Size = new Size(360, 313);
+            tableLayoutPanel2.Size = new Size(360, 309);
             tableLayoutPanel2.TabIndex = 1;
             // 
             // panel24
@@ -388,7 +388,7 @@
             panel24.Dock = DockStyle.Fill;
             panel24.Location = new Point(3, 3);
             panel24.Name = "panel24";
-            panel24.Size = new Size(354, 23);
+            panel24.Size = new Size(354, 22);
             panel24.TabIndex = 0;
             // 
             // txtMaHS
@@ -412,9 +412,9 @@
             panel26.Controls.Add(txtHoTen);
             panel26.Controls.Add(label8);
             panel26.Dock = DockStyle.Fill;
-            panel26.Location = new Point(3, 32);
+            panel26.Location = new Point(3, 31);
             panel26.Name = "panel26";
-            panel26.Size = new Size(354, 23);
+            panel26.Size = new Size(354, 22);
             panel26.TabIndex = 2;
             // 
             // txtHoTen
@@ -440,9 +440,9 @@
             panel27.Controls.Add(label10);
             panel27.Controls.Add(label9);
             panel27.Dock = DockStyle.Fill;
-            panel27.Location = new Point(3, 61);
+            panel27.Location = new Point(3, 59);
             panel27.Name = "panel27";
-            panel27.Size = new Size(354, 23);
+            panel27.Size = new Size(354, 22);
             panel27.TabIndex = 3;
             // 
             // cbxGioitinh
@@ -485,9 +485,9 @@
             panel28.Controls.Add(nudChieucao);
             panel28.Controls.Add(label11);
             panel28.Dock = DockStyle.Fill;
-            panel28.Location = new Point(3, 90);
+            panel28.Location = new Point(3, 87);
             panel28.Name = "panel28";
-            panel28.Size = new Size(354, 23);
+            panel28.Size = new Size(354, 22);
             panel28.TabIndex = 4;
             // 
             // nudCannang
@@ -527,9 +527,9 @@
             panel29.Controls.Add(txtHuyetap);
             panel29.Controls.Add(label12);
             panel29.Dock = DockStyle.Fill;
-            panel29.Location = new Point(3, 119);
+            panel29.Location = new Point(3, 115);
             panel29.Name = "panel29";
-            panel29.Size = new Size(354, 23);
+            panel29.Size = new Size(354, 22);
             panel29.TabIndex = 5;
             // 
             // txtHuyetap
@@ -553,9 +553,9 @@
             panel30.BorderStyle = BorderStyle.FixedSingle;
             panel30.Controls.Add(tableLayoutPanel3);
             panel30.Dock = DockStyle.Fill;
-            panel30.Location = new Point(3, 148);
+            panel30.Location = new Point(3, 143);
             panel30.Name = "panel30";
-            panel30.Size = new Size(354, 52);
+            panel30.Size = new Size(354, 51);
             panel30.TabIndex = 6;
             // 
             // tableLayoutPanel3
@@ -570,7 +570,7 @@
             tableLayoutPanel3.RowCount = 2;
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel3.Size = new Size(352, 50);
+            tableLayoutPanel3.Size = new Size(352, 49);
             tableLayoutPanel3.TabIndex = 0;
             // 
             // panel33
@@ -580,7 +580,7 @@
             panel33.Dock = DockStyle.Fill;
             panel33.Location = new Point(3, 3);
             panel33.Name = "panel33";
-            panel33.Size = new Size(346, 19);
+            panel33.Size = new Size(346, 18);
             panel33.TabIndex = 0;
             // 
             // txtTrieuchung
@@ -605,7 +605,7 @@
             panel34.Controls.Add(txtChandoan);
             panel34.Controls.Add(label14);
             panel34.Dock = DockStyle.Fill;
-            panel34.Location = new Point(3, 28);
+            panel34.Location = new Point(3, 27);
             panel34.Name = "panel34";
             panel34.Size = new Size(346, 19);
             panel34.TabIndex = 1;
@@ -632,9 +632,9 @@
             panel31.Controls.Add(dtpTaikham);
             panel31.Controls.Add(label16);
             panel31.Dock = DockStyle.Fill;
-            panel31.Location = new Point(3, 206);
+            panel31.Location = new Point(3, 200);
             panel31.Name = "panel31";
-            panel31.Size = new Size(354, 23);
+            panel31.Size = new Size(354, 22);
             panel31.TabIndex = 7;
             // 
             // dtpTaikham
@@ -658,9 +658,9 @@
             panel32.Controls.Add(txtBacsiphutrach);
             panel32.Controls.Add(label17);
             panel32.Dock = DockStyle.Fill;
-            panel32.Location = new Point(3, 235);
+            panel32.Location = new Point(3, 228);
             panel32.Name = "panel32";
-            panel32.Size = new Size(354, 23);
+            panel32.Size = new Size(354, 22);
             panel32.TabIndex = 8;
             // 
             // txtBacsiphutrach
@@ -684,9 +684,9 @@
             panel35.Controls.Add(txtNote);
             panel35.Controls.Add(label19);
             panel35.Dock = DockStyle.Fill;
-            panel35.Location = new Point(3, 264);
+            panel35.Location = new Point(3, 256);
             panel35.Name = "panel35";
-            panel35.Size = new Size(354, 46);
+            panel35.Size = new Size(354, 50);
             panel35.TabIndex = 10;
             // 
             // txtNote
@@ -713,7 +713,7 @@
             panel20.Controls.Add(btnLuu);
             panel20.Controls.Add(btnHuy);
             panel20.Dock = DockStyle.Bottom;
-            panel20.Location = new Point(0, 313);
+            panel20.Location = new Point(0, 309);
             panel20.Name = "panel20";
             panel20.Size = new Size(360, 32);
             panel20.TabIndex = 0;
@@ -760,8 +760,8 @@
             tabDonthuoc.Controls.Add(panel7);
             tabDonthuoc.Location = new Point(4, 24);
             tabDonthuoc.Name = "tabDonthuoc";
-            tabDonthuoc.Padding = new Padding(3, 3, 3, 3);
-            tabDonthuoc.Size = new Size(368, 353);
+            tabDonthuoc.Padding = new Padding(3);
+            tabDonthuoc.Size = new Size(368, 349);
             tabDonthuoc.TabIndex = 1;
             tabDonthuoc.Text = "Đơn thuốc";
             tabDonthuoc.UseVisualStyleBackColor = true;
@@ -772,7 +772,7 @@
             panel10.Dock = DockStyle.Fill;
             panel10.Location = new Point(3, 3);
             panel10.Name = "panel10";
-            panel10.Size = new Size(360, 313);
+            panel10.Size = new Size(360, 309);
             panel10.TabIndex = 2;
             // 
             // tableLayoutPanel4
@@ -793,14 +793,14 @@
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 10.5263157F));
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 45.2631569F));
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 12.6315794F));
-            tableLayoutPanel4.Size = new Size(360, 313);
+            tableLayoutPanel4.Size = new Size(360, 309);
             tableLayoutPanel4.TabIndex = 1;
             // 
             // dataGridView3
             // 
             dataGridView3.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView3.Dock = DockStyle.Bottom;
-            dataGridView3.Location = new Point(3, 128);
+            dataGridView3.Location = new Point(3, 126);
             dataGridView3.Name = "dataGridView3";
             dataGridView3.RowHeadersWidth = 51;
             dataGridView3.Size = new Size(354, 135);
@@ -834,7 +834,7 @@
             // 
             panel39.BorderStyle = BorderStyle.FixedSingle;
             panel39.Dock = DockStyle.Bottom;
-            panel39.Location = new Point(3, 277);
+            panel39.Location = new Point(3, 273);
             panel39.Name = "panel39";
             panel39.Size = new Size(354, 33);
             panel39.TabIndex = 4;
@@ -846,7 +846,7 @@
             panel7.Controls.Add(button7);
             panel7.Controls.Add(button6);
             panel7.Dock = DockStyle.Bottom;
-            panel7.Location = new Point(3, 316);
+            panel7.Location = new Point(3, 312);
             panel7.Name = "panel7";
             panel7.Size = new Size(360, 32);
             panel7.TabIndex = 1;
@@ -890,9 +890,9 @@
             // 
             panel4.BorderStyle = BorderStyle.FixedSingle;
             panel4.Dock = DockStyle.Bottom;
-            panel4.Location = new Point(0, 383);
+            panel4.Location = new Point(0, 379);
             panel4.Name = "panel4";
-            panel4.Size = new Size(927, 16);
+            panel4.Size = new Size(927, 20);
             panel4.TabIndex = 1;
             // 
             // panel2

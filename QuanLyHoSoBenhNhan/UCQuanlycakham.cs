@@ -24,16 +24,6 @@ namespace QuanLyHoSoBenhNhan
             InitializeComponent();
         }
 
-        private void panel5_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void UCQuanlycakham_Load(object sender, EventArgs e)
         {
             SendMessage(txtTimkiem.Handle, 0x1501, 0, "🔍Tìm kiếm bệnh nhân theo thông tin cá nhân");

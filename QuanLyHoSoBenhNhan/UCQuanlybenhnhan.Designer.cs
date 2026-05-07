@@ -79,6 +79,7 @@
             panel17 = new Panel();
             label15 = new Label();
             panel3 = new Panel();
+            lblTongBN = new Label();
             panel2 = new Panel();
             btnInDS = new Button();
             label1 = new Label();
@@ -121,6 +122,7 @@
             panel26.SuspendLayout();
             panel18.SuspendLayout();
             panel17.SuspendLayout();
+            panel3.SuspendLayout();
             panel2.SuspendLayout();
             panel6.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
@@ -152,7 +154,7 @@
             panel4.Location = new Point(0, 104);
             panel4.Margin = new Padding(3, 2, 3, 2);
             panel4.Name = "panel4";
-            panel4.Size = new Size(927, 383);
+            panel4.Size = new Size(927, 379);
             panel4.TabIndex = 2;
             // 
             // panel7
@@ -162,7 +164,7 @@
             panel7.Location = new Point(0, 26);
             panel7.Margin = new Padding(3, 2, 3, 2);
             panel7.Name = "panel7";
-            panel7.Size = new Size(549, 357);
+            panel7.Size = new Size(549, 353);
             panel7.TabIndex = 3;
             // 
             // dgvBenhnhan
@@ -177,7 +179,7 @@
             dgvBenhnhan.Margin = new Padding(3, 2, 3, 2);
             dgvBenhnhan.Name = "dgvBenhnhan";
             dgvBenhnhan.RowHeadersWidth = 51;
-            dgvBenhnhan.Size = new Size(549, 357);
+            dgvBenhnhan.Size = new Size(549, 353);
             dgvBenhnhan.TabIndex = 0;
             dgvBenhnhan.CellFormatting += dgvBenhnhan_CellFormatting;
             // 
@@ -277,7 +279,7 @@
             panel5.Location = new Point(549, 0);
             panel5.Margin = new Padding(3, 2, 3, 2);
             panel5.Name = "panel5";
-            panel5.Size = new Size(378, 383);
+            panel5.Size = new Size(378, 379);
             panel5.TabIndex = 0;
             // 
             // panel19
@@ -288,7 +290,7 @@
             panel19.Location = new Point(0, 26);
             panel19.Margin = new Padding(3, 2, 3, 2);
             panel19.Name = "panel19";
-            panel19.Size = new Size(378, 323);
+            panel19.Size = new Size(378, 319);
             panel19.TabIndex = 2;
             // 
             // tableLayoutPanel2
@@ -316,7 +318,7 @@
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 10.8501015F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 10.8503284F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 24.0607281F));
-            tableLayoutPanel2.Size = new Size(376, 321);
+            tableLayoutPanel2.Size = new Size(376, 317);
             tableLayoutPanel2.TabIndex = 0;
             // 
             // panel14
@@ -326,7 +328,7 @@
             panel14.Location = new Point(3, 240);
             panel14.Margin = new Padding(3, 2, 3, 2);
             panel14.Name = "panel14";
-            panel14.Size = new Size(370, 79);
+            panel14.Size = new Size(370, 75);
             panel14.TabIndex = 7;
             // 
             // panel15
@@ -336,7 +338,7 @@
             panel15.Location = new Point(0, 0);
             panel15.Margin = new Padding(3, 2, 3, 2);
             panel15.Name = "panel15";
-            panel15.Size = new Size(370, 79);
+            panel15.Size = new Size(370, 75);
             panel15.TabIndex = 0;
             // 
             // dgvDsHoSo
@@ -350,7 +352,7 @@
             dgvDsHoSo.Margin = new Padding(3, 2, 3, 2);
             dgvDsHoSo.Name = "dgvDsHoSo";
             dgvDsHoSo.RowHeadersWidth = 51;
-            dgvDsHoSo.Size = new Size(370, 79);
+            dgvDsHoSo.Size = new Size(370, 75);
             dgvDsHoSo.TabIndex = 0;
             // 
             // panel20
@@ -585,7 +587,7 @@
             panel18.Controls.Add(btnHuy);
             panel18.Controls.Add(btnLuu);
             panel18.Dock = DockStyle.Bottom;
-            panel18.Location = new Point(0, 349);
+            panel18.Location = new Point(0, 345);
             panel18.Margin = new Padding(3, 2, 3, 2);
             panel18.Name = "panel18";
             panel18.Size = new Size(378, 34);
@@ -652,12 +654,25 @@
             // 
             // panel3
             // 
+            panel3.BackColor = Color.White;
+            panel3.BorderStyle = BorderStyle.FixedSingle;
+            panel3.Controls.Add(lblTongBN);
             panel3.Dock = DockStyle.Bottom;
-            panel3.Location = new Point(0, 487);
+            panel3.Location = new Point(0, 483);
             panel3.Margin = new Padding(3, 2, 3, 2);
             panel3.Name = "panel3";
-            panel3.Size = new Size(927, 16);
+            panel3.Size = new Size(927, 20);
             panel3.TabIndex = 1;
+            // 
+            // lblTongBN
+            // 
+            lblTongBN.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblTongBN.AutoSize = true;
+            lblTongBN.Location = new Point(4, 0);
+            lblTongBN.Name = "lblTongBN";
+            lblTongBN.Size = new Size(38, 15);
+            lblTongBN.TabIndex = 1;
+            lblTongBN.Text = "label5";
             // 
             // panel2
             // 
@@ -680,7 +695,7 @@
             btnInDS.Name = "btnInDS";
             btnInDS.Size = new Size(75, 27);
             btnInDS.TabIndex = 4;
-            btnInDS.Text = "In";
+            btnInDS.Text = "Xuất Excel";
             btnInDS.UseVisualStyleBackColor = true;
             btnInDS.Click += btnInDS_Click;
             // 
@@ -932,6 +947,8 @@
             panel18.ResumeLayout(false);
             panel17.ResumeLayout(false);
             panel17.PerformLayout();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
             panel6.ResumeLayout(false);
@@ -1023,5 +1040,6 @@
         private DataGridViewTextBoxColumn colNgaykham;
         private DataGridViewButtonColumn colXoa;
         private Button btnInDS;
+        private Label lblTongBN;
     }
 }

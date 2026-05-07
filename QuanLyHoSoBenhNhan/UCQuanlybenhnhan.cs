@@ -1,19 +1,10 @@
 using ClosedXML.Excel;
-using DocumentFormat.OpenXml.Drawing.Diagrams;
-using DocumentFormat.OpenXml.Presentation;
 using QuanLyHoSoBenhNhan.BUS;
 using QuanLyHoSoBenhNhan.DTO;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
-using System.Transactions;
-using System.Web;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace QuanLyHoSoBenhNhan
@@ -21,12 +12,10 @@ namespace QuanLyHoSoBenhNhan
     public partial class UCQuanlybenhnhan : UserControl
     {
         BenhNhanBUS bus = new BenhNhanBUS();
+
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
-        public static extern Int32 SendMessage(
-        IntPtr hWnd,
-        int msg,
-        int wParam,
-        string lParam);
+        public static extern Int32 SendMessage(IntPtr hWnd, int msg, int wParam, string lParam);
+
         public UCQuanlybenhnhan()
         {
             InitializeComponent();
@@ -37,62 +26,37 @@ namespace QuanLyHoSoBenhNhan
             this.Load += UCQuanlybenhnhan_Load;
             btnTimkiem.Click += btnTimkiem_Click;
             btnLammoi.Click += btnLammoi_Click;
-            dgvBenhnhan.CellClick += dgvBenhnhan_CellClick;
-
             btnThem.Click += btnThem_Click;
             btnLuu.Click += btnLuu_Click;
             btnHuy.Click += btnHuy_Click;
             btnInDS.Click += btnInDS_Click;
 
+            dgvBenhnhan.CellClick += dgvBenhnhan_CellClick;
+            // Lưu ý: CellFormatting đã được đăng ký trong Designer – không cần đăng ký lại ở đây
         }
+
+        // ═══════════════════════════════════════════════════════
+        // LOAD
+        // ═══════════════════════════════════════════════════════
+
         private void UCQuanlybenhnhan_Load_1(object sender, EventArgs e)
         {
-            SendMessage(txtTimkiem.Handle, 0x1501, 0, "🔍Tìm kiếm bệnh nhân theo thông tin cá nhân");
+            SendMessage(txtTimkiem.Handle, 0x1501, 0, "🔍Tìm kiếm bệnh nhân theo họ tên và số điện thoại");
         }
 
         private void UCQuanlybenhnhan_Load(object sender, EventArgs e)
         {
-
-            // Mặc định từ ngày đầu tháng hiện tại để lấy tất cả bệnh nhân
             dtpTungay.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
             dtpDenngay.Value = DateTime.Now.Date.AddHours(23).AddMinutes(59).AddSeconds(59);
             LoadData();
         }
 
-        private void LoadData()
-        {
-            try
-            {
-                string maBN = txtLocMaBN.Text.Trim();
-                string tuKhoa = txtTimkiem.Text.Trim();
-                DateTime tuNgay = dtpTungay.Value;
-                DateTime denNgay = dtpDenngay.Value;
+        // ═══════════════════════════════════════════════════════
+        // HELPER – Xóa trắng form chi tiết
+        // ═══════════════════════════════════════════════════════
 
-                DataTable dt = bus.SearchBenhNhan(maBN, tuKhoa, tuNgay, denNgay);
-                dgvBenhnhan.DataSource = dt;
-
-                if (dt == null || dt.Rows.Count == 0)
-                    Console.WriteLine("Dữ liệu từ Database trả về trống!");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi khi tải dữ liệu: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void btnTimkiem_Click(object sender, EventArgs e)
-        {
-            LoadData();
-        }
-
-        private void btnLammoi_Click(object sender, EventArgs e)
-        {
-            txtLocMaBN.Clear();
-            txtTimkiem.Clear();
-            UCQuanlybenhnhan_Load(sender, e); // Tải lại dữ liệu với điều kiện mặc định
-        }
-
-        private void btnThem_Click(object sender, EventArgs e)
+        /// <summary>Xóa trắng toàn bộ form chi tiết bệnh nhân, đưa về trạng thái "thêm mới".</summary>
+        private void XoaForm()
         {
             txtChitietBN.Clear();
             txtHoten.Clear();
@@ -102,123 +66,224 @@ namespace QuanLyHoSoBenhNhan
             txtSDT.Clear();
             txtDiachi.Clear();
             txtTiensubenh.Clear();
-            txtHoten.Focus();
-
-            // Xóa DataGridView Hồ sơ khám bệnh vì là bệnh nhân mới
             dgvDsHoSo.DataSource = null;
         }
 
-        private void btnLuu_Click(object sender, EventArgs e)
+        // ═══════════════════════════════════════════════════════
+        // TẢI / TÌM KIẾM
+        // ═══════════════════════════════════════════════════════
+
+        private void LoadData()
         {
-            string sdt = txtSDT.Text.Trim();
+            try
+            {
+                DataTable dt = bus.SearchBenhNhan(
+                    txtLocMaBN.Text.Trim(),
+                    txtTimkiem.Text.Trim(),
+                    dtpTungay.Value,
+                    dtpDenngay.Value);
+                
+                lblTongBN.Text = $"Tổng số: {dt.Rows.Count} bệnh nhân";
+                dgvBenhnhan.DataSource = dt;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi tải dữ liệu: " + ex.Message,
+                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnTimkiem_Click(object sender, EventArgs e) => LoadData();
+
+        private void btnLammoi_Click(object sender, EventArgs e)
+        {
+            txtLocMaBN.Clear();
+            txtTimkiem.Clear();
+            XoaForm();
+            UCQuanlybenhnhan_Load(sender, e);
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // VALIDATE & GHI DỮ LIỆU
+        // ═══════════════════════════════════════════════════════
+
+        /// <summary>
+        /// Kiểm tra dữ liệu đầu vào, chuẩn hóa chuỗi, sau đó gọi BUS để INSERT/UPDATE.
+        /// Trả về true nếu lưu thành công.
+        /// </summary>
+        private bool ThucHienGhiDuLieu()
+        {
             string hoten = txtHoten.Text.Trim();
-            // Kiểm tra thông tin bắt buộc
+            string sdt = txtSDT.Text.Trim();
+
+            // ── Validate bắt buộc ────────────────────────────────
             if (string.IsNullOrWhiteSpace(hoten))
             {
-                MessageBox.Show("Vui lòng nhập họ tên bệnh nhân!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Vui lòng nhập họ tên bệnh nhân!",
+                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtHoten.Focus();
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(cbxGioitinh.Text))
+            {
+                MessageBox.Show("Vui lòng chọn giới tính bệnh nhân!",
+                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cbxGioitinh.Focus();
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(sdt))
+            {
+                MessageBox.Show("Vui lòng nhập số điện thoại bệnh nhân!",
+                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtSDT.Focus();
+                return false;
+            }
+
+            // FIX #6 – Validate định dạng VÀ độ dài SĐT (chuẩn Việt Nam: 10 chữ số)
+            if (!sdt.All(char.IsDigit))
+            {
+                MessageBox.Show("Số điện thoại chỉ được chứa chữ số!",
+                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtSDT.Focus();
+                return false;
+            }
+            if (sdt.Length != 10)
+            {
+                MessageBox.Show("Số điện thoại phải đủ 10 chữ số!",
+                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtSDT.Focus();
+                return false;
+            }
+
+            // ── Chuẩn hóa họ tên ────────────────────────────────
+            hoten = Regex.Replace(hoten, @"\s+", " ").Trim();
+            hoten = System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(hoten.ToLower());
+            txtHoten.Text = hoten;
+
+            // ── Gọi BUS ─────────────────────────────────────────
+            try
+            {
+                BenhNhanDTO dto = new BenhNhanDTO
+                {
+                    MaSoBenhNhan = txtChitietBN.Text.Trim(),
+                    HoTen = hoten,
+                    GioiTinh = cbxGioitinh.Text,
+                    NgaySinh = dtpNgaysinh.Value,
+                    SoDienThoai = sdt,
+                    DiaChi = txtDiachi.Text.Trim(),
+                    TienSuBenh = txtTiensubenh.Text.Trim(),
+                    NgayKham = dtpNgayKham.Value
+                };
+
+                if (bus.LuuBenhNhan(dto))
+                {
+                    // FIX #3 – Cập nhật txtChitietBN sau khi INSERT thành công
+                    // (BUS đã gán dto.MaSoBenhNhan = mã mới sinh ra từ DB)
+                    if (string.IsNullOrEmpty(txtChitietBN.Text))
+                        txtChitietBN.Text = dto.MaSoBenhNhan;
+
+                    MessageBox.Show("Lưu thông tin bệnh nhân thành công!",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadData();
+                    return true;
+                }
+                else
+                {
+                    MessageBox.Show("Lưu thông tin bệnh nhân thất bại!",
+                        "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Đã xảy ra lỗi: " + ex.Message,
+                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // CÁC NÚT CHỨC NĂNG CHÍNH
+        // ═══════════════════════════════════════════════════════
+
+        /// <summary>
+        /// btnThem – Chỉ thực hiện INSERT bệnh nhân mới.
+        /// Yêu cầu: form phải đang trống mã (tức là đã nhấn Hủy trước đó để xóa trắng).
+        /// Nếu form đang có mã → cảnh báo đang chọn bệnh nhân, cần nhấn Hủy trước.
+        /// </summary>
+        /// <summary>
+        /// btnThem – Thêm bệnh nhân mới (INSERT).
+        /// • Nếu form đang có mã (đang chọn bệnh nhân) → tự động xóa trắng form,
+        ///   focus vào Họ tên để người dùng nhập thông tin mới rồi nhấn Thêm lần nữa.
+        /// • Nếu form đang trống mã → kiểm tra dữ liệu và INSERT ngay.
+        /// </summary>
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(txtChitietBN.Text.Trim()))
+            {
+                // Đang có mã → thông báo đã tồn tại, rồi tự động xóa trắng form
+                MessageBox.Show(
+                    "Bệnh nhân đã tồn tại", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                XoaForm();
                 txtHoten.Focus();
                 return;
             }
-            else if (string.IsNullOrWhiteSpace(cbxGioitinh.Text))
-            {
-                MessageBox.Show("Vui lòng chọn giới tính bệnh nhân!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                cbxGioitinh.Focus();
-                return;
-            }
-            else if (string.IsNullOrWhiteSpace(txtSDT.Text))
-            {
-                MessageBox.Show("Vui lòng nhập số điện thoại bệnh nhân!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtSDT.Focus();
-                return;
-            }
-            else if (!string.IsNullOrEmpty(sdt) && !sdt.All(char.IsDigit))
-            {
-                MessageBox.Show("Số điện thoại chỉ được chứa chữ số!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtSDT.Focus();
-                return;
-            }
-            else
-            {
-                hoten = System.Text.RegularExpressions.Regex.Replace(hoten, @"\s+", " ").Trim(); // Chuẩn hóa họ tên: loại bỏ khoảng trắng thừa
 
-                hoten = System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(hoten.ToLower()); // Chuyển họ tên về dạng Title Case
-
-                txtHoten.Text = hoten; // Cập nhật lại họ tên đã chuẩn hóa vào TextBox
-
-                try
-                {
-                    BenhNhanDTO dto = new BenhNhanDTO
-                    {
-                        MaSoBenhNhan = txtChitietBN.Text.Trim(),
-                        HoTen = hoten,
-                        GioiTinh = cbxGioitinh.Text,
-                        NgaySinh = dtpNgaysinh.Value,
-                        SoDienThoai = sdt,
-                        DiaChi = txtDiachi.Text.Trim(),
-                        TienSuBenh = txtTiensubenh.Text.Trim()
-                    };
-
-                    if (bus.LuuBenhNhan(dto))
-                    {
-                        MessageBox.Show("Lưu thông tin bệnh nhân thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        LoadData(); // Tải lại danh sách
-                    }
-                    else
-                    {
-                        MessageBox.Show("Lưu thông tin bệnh nhân thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Đã xảy ra lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
+            // Form trống mã → tiến hành INSERT
+            ThucHienGhiDuLieu();
         }
 
+        /// <summary>
+        /// btnLuu – Chỉ thực hiện UPDATE bệnh nhân đã tồn tại.
+        /// Yêu cầu: form phải đang có mã (tức là đã chọn dòng trên lưới).
+        /// </summary>
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(txtChitietBN.Text.Trim()))
+            {
+                MessageBox.Show(
+                    "Chưa chọn bệnh nhân nào để cập nhật!\n","Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Có mã → tiến hành UPDATE
+            ThucHienGhiDuLieu();
+        }
+
+        /// <summary>
+        /// btnHuy:
+        ///   • Có mã đang hiển thị → lấy lại dữ liệu gốc từ dòng đang chọn trên lưới
+        ///                            (hủy chỉnh sửa đang gõ dở).
+        ///   • Không có mã         → xóa trắng form để chuẩn bị nhập bệnh nhân mới.
+        /// </summary>
         private void btnHuy_Click(object sender, EventArgs e)
         {
-            // Nếu có dòng đang chọn trên DataGridView thì nạp lại dữ liệu của dòng đó
-            if (dgvBenhnhan.CurrentRow != null && dgvBenhnhan.CurrentRow.Index >= 0)
+            if (!string.IsNullOrEmpty(txtChitietBN.Text.Trim()))
             {
-                DataGridViewRow row = dgvBenhnhan.CurrentRow;
-                txtChitietBN.Text = row.Cells["colMasobenhnhan"].Value?.ToString();
-                txtHoten.Text = row.Cells["colHoten"].Value?.ToString();
-                cbxGioitinh.Text = row.Cells["colGioitinh"].Value?.ToString();
-
-                if (row.Cells["colNgaysinh"].Value != null && DateTime.TryParse(row.Cells["colNgaysinh"].Value.ToString(), out DateTime ngaySinh))
-                {
-                    dtpNgaysinh.Value = ngaySinh;
-                }
-
-                txtSDT.Text = row.Cells["colSdt"].Value?.ToString();
-                txtDiachi.Text = row.Cells["colDiachi"].Value?.ToString();
-                txtTiensubenh.Text = row.Cells["colTiensu"].Value?.ToString();
-
-                if (row.Cells["colNgaykham"].Value != null && DateTime.TryParse(row.Cells["colNgaykham"].Value.ToString(), out DateTime ngayTao))
-                {
-                    dtpNgayKham.Value = ngayTao;
-                }
-
-                if (!string.IsNullOrEmpty(txtChitietBN.Text))
-                {
-                    dgvDsHoSo.DataSource = bus.GetHoSoByMaSoBenhNhan(txtChitietBN.Text);
-                }
+                // Đang sửa → khôi phục dữ liệu gốc từ dòng đang chọn
+                if (dgvBenhnhan.CurrentRow != null && dgvBenhnhan.CurrentRow.Index >= 0)
+                    DienThongTinTuRow(dgvBenhnhan.CurrentRow);
             }
             else
             {
-                // Nếu chưa chọn dòng nào thì gọi lại lệnh xóa trắng như Thêm mới
-                btnThem_Click(sender, e);
+                // Đang thêm mới hoặc form đã trống → xóa trắng hoàn toàn
+                XoaForm();
             }
         }
+
+        // ═══════════════════════════════════════════════════════
+        // DATAGRIDVIEW – CHỌN DÒNG & XÓA
+        // ═══════════════════════════════════════════════════════
 
         private void dgvBenhnhan_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.RowIndex >= dgvBenhnhan.Rows.Count)
-                return;
+            if (e.RowIndex < 0 || e.RowIndex >= dgvBenhnhan.Rows.Count) return;
 
             DataGridViewRow row = dgvBenhnhan.Rows[e.RowIndex];
 
-            // ─── Xử lý nút Xóa ───────────────────────────────────────────
+            // ── Xử lý nút Xóa ─────────────────────────────────
             if (e.ColumnIndex == dgvBenhnhan.Columns["colXoa"].Index)
             {
                 string maBN = row.Cells["colMasobenhnhan"].Value?.ToString();
@@ -232,8 +297,7 @@ namespace QuanLyHoSoBenhNhan
                 }
 
                 DialogResult confirm = MessageBox.Show(
-                    $"Bạn có chắc chắn muốn xóa bệnh nhân?\n\n" +
-                    $"Mã BN : {maBN}\nHọ tên: {hoTen}\n",
+                    $"Bạn có chắc chắn muốn xóa bệnh nhân?\n\nMã BN : {maBN}\nHọ tên: {hoTen}",
                     "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
                 if (confirm != DialogResult.Yes) return;
@@ -241,11 +305,12 @@ namespace QuanLyHoSoBenhNhan
                 try
                 {
                     bus.XoaBenhNhan(maBN);
-                    MessageBox.Show("Xóa bệnh nhân thành công!", "Thông báo",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Xóa bệnh nhân thành công!",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    btnThem_Click(sender, e); // reset form
-                    LoadData();               // tải lại danh sách
+                    // FIX #1 – Dùng XoaForm() thay vì gọi btnThem_Click để reset form
+                    XoaForm();
+                    LoadData();
                 }
                 catch (InvalidOperationException ex)
                 {
@@ -254,29 +319,34 @@ namespace QuanLyHoSoBenhNhan
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Lỗi khi xóa: " + ex.Message, "Lỗi",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Lỗi khi xóa: " + ex.Message,
+                        "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
 
-                return; // không xử lý tiếp phần chọn dòng bên dưới
+                return; // Không xử lý tiếp phần chọn dòng
             }
 
-            // ─── Xử lý chọn dòng (giữ nguyên logic cũ) ───────────────────
+            // ── Chọn dòng → điền thông tin vào form ──────────
+            DienThongTinTuRow(row);
+        }
+
+        /// <summary>Điền thông tin từ một dòng DataGridView vào form chi tiết.</summary>
+        private void DienThongTinTuRow(DataGridViewRow row)
+        {
             txtChitietBN.Text = row.Cells["colMasobenhnhan"].Value?.ToString();
             txtHoten.Text = row.Cells["colHoten"].Value?.ToString();
             cbxGioitinh.Text = row.Cells["colGioitinh"].Value?.ToString();
+            txtSDT.Text = row.Cells["colSdt"].Value?.ToString();
+            txtDiachi.Text = row.Cells["colDiachi"].Value?.ToString();
+            txtTiensubenh.Text = row.Cells["colTiensu"].Value?.ToString();
 
             if (row.Cells["colNgaysinh"].Value != null &&
                 DateTime.TryParse(row.Cells["colNgaysinh"].Value.ToString(), out DateTime ngaySinh))
                 dtpNgaysinh.Value = ngaySinh;
 
-            txtSDT.Text = row.Cells["colSdt"].Value?.ToString();
-            txtDiachi.Text = row.Cells["colDiachi"].Value?.ToString();
-            txtTiensubenh.Text = row.Cells["colTiensu"].Value?.ToString();
-
             if (row.Cells["colNgaykham"].Value != null &&
-                DateTime.TryParse(row.Cells["colNgaykham"].Value.ToString(), out DateTime ngayTao))
-                dtpNgayKham.Value = ngayTao;
+                DateTime.TryParse(row.Cells["colNgaykham"].Value.ToString(), out DateTime ngayKham))
+                dtpNgayKham.Value = ngayKham;
 
             if (!string.IsNullOrEmpty(txtChitietBN.Text))
                 dgvDsHoSo.DataSource = bus.GetHoSoByMaSoBenhNhan(txtChitietBN.Text);
@@ -285,47 +355,43 @@ namespace QuanLyHoSoBenhNhan
         private void dgvBenhnhan_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             if (dgvBenhnhan.Columns[e.ColumnIndex].Name == "colXoa")
-            {
                 e.Value = "🗑 Xóa";
-            }
         }
+
+        // ═══════════════════════════════════════════════════════
+        // XUẤT EXCEL
+        // ═══════════════════════════════════════════════════════
 
         private void btnInDS_Click(object sender, EventArgs e)
         {
-            // Kiểm tra xem DataGridView có dữ liệu không
             if (dgvBenhnhan.DataSource == null || ((DataTable)dgvBenhnhan.DataSource).Rows.Count == 0)
             {
-                MessageBox.Show("Không có dữ liệu để xuất!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Không có dữ liệu để xuất!",
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            // Mở hộp thoại chọn nơi lưu file
-            using (SaveFileDialog sfd = new SaveFileDialog() { Filter = "Excel Workbook|*.xlsx", ValidateNames = true })
+            using (SaveFileDialog sfd = new SaveFileDialog
+            { Filter = "Excel Workbook|*.xlsx", ValidateNames = true })
             {
-                if (sfd.ShowDialog() == DialogResult.OK)
+                if (sfd.ShowDialog() != DialogResult.OK) return;
+
+                try
                 {
-                    try
+                    DataTable dt = (DataTable)dgvBenhnhan.DataSource;
+                    using (XLWorkbook wb = new XLWorkbook())
                     {
-                        DataTable dt = (DataTable)dgvBenhnhan.DataSource;
-
-                        // Tạo một Workbook mới bằng ClosedXML
-                        using (XLWorkbook workbook = new XLWorkbook())
-                        {
-                            // Thêm DataTable vào Worksheet, đặt tên sheet là "DanhSachBenhNhan"
-                            var worksheet = workbook.Worksheets.Add(dt, "DanhSachBenhNhan");
-
-                            // Định dạng nhanh cho bảng đẹp hơn (Tùy chọn)
-                            worksheet.Columns().AdjustToContents();
-
-                            // Lưu file
-                            workbook.SaveAs(sfd.FileName);
-                        }
-                        MessageBox.Show("Xuất file Excel thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        var ws = wb.Worksheets.Add(dt, "DanhSachBenhNhan");
+                        ws.Columns().AdjustToContents();
+                        wb.SaveAs(sfd.FileName);
                     }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Đã xảy ra lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                    MessageBox.Show("Xuất file Excel thành công!",
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Đã xảy ra lỗi khi xuất Excel: " + ex.Message,
+                        "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

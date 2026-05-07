@@ -70,7 +70,6 @@ D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\bin\Debug\net9.0-windows\runtimes\wi
 D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\bin\Debug\net9.0-windows\runtimes\unix\lib\net8.0\System.Data.SqlClient.dll
 D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\bin\Debug\net9.0-windows\runtimes\win\lib\net8.0\System.Data.SqlClient.dll
 D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\obj\Debug\net9.0-windows\QuanLyHoSoBenhNhan.fDoiMatKhau.resources
-D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\obj\Debug\net9.0-windows\QuanLyHoSoBenhNhan.fCheckemail.resources
 D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\bin\Debug\net9.0-windows\DocumentFormat.OpenXml.dll
 D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\bin\Debug\net9.0-windows\DocumentFormat.OpenXml.Framework.dll
 D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\bin\Debug\net9.0-windows\Microsoft.Office.Interop.Excel.dll
@@ -79,3 +78,4 @@ D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\bin\Debug\net9.0-windows\ClosedXML.P
 D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\bin\Debug\net9.0-windows\ExcelNumberFormat.dll
 D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\bin\Debug\net9.0-windows\RBush.dll
 D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\bin\Debug\net9.0-windows\SixLabors.Fonts.dll
+D:\C#\QuanLyHoSoBenhNhan\QuanLyHoSoBenhNhan\obj\Debug\net9.0-windows\QuanLyHoSoBenhNhan.fChecksdt.resources

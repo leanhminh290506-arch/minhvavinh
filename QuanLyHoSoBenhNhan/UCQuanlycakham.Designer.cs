@@ -38,29 +38,29 @@
             panel19 = new Panel();
             tableLayoutPanel2 = new TableLayoutPanel();
             panel20 = new Panel();
-            textBox3 = new TextBox();
+            txtMaBN = new TextBox();
             label8 = new Label();
             panel21 = new Panel();
-            textBox4 = new TextBox();
+            txtMaCK = new TextBox();
             label9 = new Label();
             panel22 = new Panel();
-            comboBox3 = new ComboBox();
-            dateTimePicker3 = new DateTimePicker();
+            cbxGioitinh = new ComboBox();
+            dtpNgaykham = new DateTimePicker();
             label11 = new Label();
             label10 = new Label();
             panel23 = new Panel();
-            textBox5 = new TextBox();
+            txtBsPhuTrach = new TextBox();
             label12 = new Label();
             panel24 = new Panel();
-            textBox6 = new TextBox();
+            txtLoaikham = new TextBox();
             label13 = new Label();
             panel25 = new Panel();
-            textBox7 = new TextBox();
+            txtTrangthai = new TextBox();
             label14 = new Label();
             panel26 = new Panel();
             panel18 = new Panel();
             button5 = new Button();
-            button4 = new Button();
+            btnLuu = new Button();
             panel17 = new Panel();
             label15 = new Label();
             panel3 = new Panel();
@@ -89,6 +89,12 @@
             panel13 = new Panel();
             button1 = new Button();
             button2 = new Button();
+            label16 = new Label();
+            txtStt = new TextBox();
+            txtGhichu = new TextBox();
+            label17 = new Label();
+            btnInDS = new Button();
+            btnThem = new Button();
             panel1.SuspendLayout();
             panel4.SuspendLayout();
             panel7.SuspendLayout();
@@ -103,6 +109,7 @@
             panel23.SuspendLayout();
             panel24.SuspendLayout();
             panel25.SuspendLayout();
+            panel26.SuspendLayout();
             panel18.SuspendLayout();
             panel17.SuspendLayout();
             panel2.SuspendLayout();
@@ -137,7 +144,7 @@
             panel4.Location = new Point(0, 104);
             panel4.Margin = new Padding(3, 2, 3, 2);
             panel4.Name = "panel4";
-            panel4.Size = new Size(927, 383);
+            panel4.Size = new Size(927, 379);
             panel4.TabIndex = 2;
             // 
             // panel7
@@ -147,7 +154,7 @@
             panel7.Location = new Point(0, 26);
             panel7.Margin = new Padding(3, 2, 3, 2);
             panel7.Name = "panel7";
-            panel7.Size = new Size(549, 357);
+            panel7.Size = new Size(549, 353);
             panel7.TabIndex = 3;
             // 
             // dataGridView1
@@ -159,7 +166,7 @@
             dataGridView1.Margin = new Padding(3, 2, 3, 2);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(549, 357);
+            dataGridView1.Size = new Size(549, 353);
             dataGridView1.TabIndex = 0;
             // 
             // panel16
@@ -191,9 +198,8 @@
             panel5.Location = new Point(549, 0);
             panel5.Margin = new Padding(3, 2, 3, 2);
             panel5.Name = "panel5";
-            panel5.Size = new Size(378, 383);
+            panel5.Size = new Size(378, 379);
             panel5.TabIndex = 0;
-            panel5.Paint += panel5_Paint;
             // 
             // panel19
             // 
@@ -202,7 +208,7 @@
             panel19.Dock = DockStyle.Fill;
             panel19.Location = new Point(0, 26);
             panel19.Name = "panel19";
-            panel19.Size = new Size(378, 323);
+            panel19.Size = new Size(378, 319);
             panel19.TabIndex = 3;
             // 
             // tableLayoutPanel2
@@ -220,39 +226,38 @@
             tableLayoutPanel2.Location = new Point(0, 0);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 7;
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 12.16757F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 12.1675749F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 12.1675749F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 12.1675749F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 12.16757F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 12.1701908F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 26.99194F));
-            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel2.Size = new Size(376, 321);
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2848644F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 14.28487F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 14.28487F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 14.28487F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2848644F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 14.287941F));
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2877178F));
+            tableLayoutPanel2.Size = new Size(376, 317);
             tableLayoutPanel2.TabIndex = 0;
             // 
             // panel20
             // 
-            panel20.Controls.Add(textBox3);
-            panel20.Controls.Add(label8);
+            panel20.Controls.Add(txtMaBN);
+            panel20.Controls.Add(label9);
             panel20.Dock = DockStyle.Fill;
             panel20.Location = new Point(3, 3);
             panel20.Name = "panel20";
-            panel20.Size = new Size(370, 33);
+            panel20.Size = new Size(370, 39);
             panel20.TabIndex = 0;
             // 
-            // textBox3
+            // txtMaBN
             // 
-            textBox3.Location = new Point(123, 5);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(118, 23);
-            textBox3.TabIndex = 1;
+            txtMaBN.Location = new Point(109, 5);
+            txtMaBN.Name = "txtMaBN";
+            txtMaBN.Size = new Size(118, 23);
+            txtMaBN.TabIndex = 1;
             // 
             // label8
             // 
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label8.Location = new Point(3, 7);
+            label8.Location = new Point(3, 13);
             label8.Name = "label8";
             label8.Size = new Size(79, 17);
             label8.TabIndex = 0;
@@ -260,57 +265,59 @@
             // 
             // panel21
             // 
-            panel21.Controls.Add(textBox4);
-            panel21.Controls.Add(label9);
+            panel21.Controls.Add(txtStt);
+            panel21.Controls.Add(label16);
+            panel21.Controls.Add(txtMaCK);
+            panel21.Controls.Add(label8);
             panel21.Dock = DockStyle.Fill;
-            panel21.Location = new Point(3, 42);
+            panel21.Location = new Point(3, 48);
             panel21.Name = "panel21";
-            panel21.Size = new Size(370, 33);
+            panel21.Size = new Size(370, 39);
             panel21.TabIndex = 1;
             // 
-            // textBox4
+            // txtMaCK
             // 
-            textBox4.Location = new Point(123, 7);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(205, 23);
-            textBox4.TabIndex = 1;
+            txtMaCK.Location = new Point(109, 7);
+            txtMaCK.Name = "txtMaCK";
+            txtMaCK.Size = new Size(118, 23);
+            txtMaCK.TabIndex = 1;
             // 
             // label9
             // 
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label9.Location = new Point(3, 7);
+            label9.Location = new Point(3, 11);
             label9.Name = "label9";
-            label9.Size = new Size(64, 17);
+            label9.Size = new Size(92, 17);
             label9.TabIndex = 0;
-            label9.Text = "Họ và tên";
+            label9.Text = "Mã bệnh nhân";
             // 
             // panel22
             // 
-            panel22.Controls.Add(comboBox3);
-            panel22.Controls.Add(dateTimePicker3);
+            panel22.Controls.Add(cbxGioitinh);
+            panel22.Controls.Add(dtpNgaykham);
             panel22.Controls.Add(label11);
             panel22.Controls.Add(label10);
             panel22.Dock = DockStyle.Fill;
-            panel22.Location = new Point(3, 81);
+            panel22.Location = new Point(3, 93);
             panel22.Name = "panel22";
-            panel22.Size = new Size(370, 33);
+            panel22.Size = new Size(370, 39);
             panel22.TabIndex = 2;
             // 
-            // comboBox3
+            // cbxGioitinh
             // 
-            comboBox3.FormattingEnabled = true;
-            comboBox3.Location = new Point(308, 4);
-            comboBox3.Name = "comboBox3";
-            comboBox3.Size = new Size(56, 23);
-            comboBox3.TabIndex = 4;
+            cbxGioitinh.FormattingEnabled = true;
+            cbxGioitinh.Location = new Point(315, 4);
+            cbxGioitinh.Name = "cbxGioitinh";
+            cbxGioitinh.Size = new Size(52, 23);
+            cbxGioitinh.TabIndex = 4;
             // 
-            // dateTimePicker3
+            // dtpNgaykham
             // 
-            dateTimePicker3.Location = new Point(100, 4);
-            dateTimePicker3.Name = "dateTimePicker3";
-            dateTimePicker3.Size = new Size(141, 23);
-            dateTimePicker3.TabIndex = 3;
+            dtpNgaykham.Location = new Point(100, 4);
+            dtpNgaykham.Name = "dtpNgaykham";
+            dtpNgaykham.Size = new Size(141, 23);
+            dtpNgaykham.TabIndex = 3;
             // 
             // label11
             // 
@@ -334,20 +341,20 @@
             // 
             // panel23
             // 
-            panel23.Controls.Add(textBox5);
+            panel23.Controls.Add(txtBsPhuTrach);
             panel23.Controls.Add(label12);
             panel23.Dock = DockStyle.Fill;
-            panel23.Location = new Point(3, 120);
+            panel23.Location = new Point(3, 138);
             panel23.Name = "panel23";
-            panel23.Size = new Size(370, 33);
+            panel23.Size = new Size(370, 39);
             panel23.TabIndex = 3;
             // 
-            // textBox5
+            // txtBsPhuTrach
             // 
-            textBox5.Location = new Point(123, 5);
-            textBox5.Name = "textBox5";
-            textBox5.Size = new Size(202, 23);
-            textBox5.TabIndex = 2;
+            txtBsPhuTrach.Location = new Point(109, 6);
+            txtBsPhuTrach.Name = "txtBsPhuTrach";
+            txtBsPhuTrach.Size = new Size(202, 23);
+            txtBsPhuTrach.TabIndex = 2;
             // 
             // label12
             // 
@@ -361,20 +368,20 @@
             // 
             // panel24
             // 
-            panel24.Controls.Add(textBox6);
+            panel24.Controls.Add(txtLoaikham);
             panel24.Controls.Add(label13);
             panel24.Dock = DockStyle.Fill;
-            panel24.Location = new Point(3, 159);
+            panel24.Location = new Point(3, 183);
             panel24.Name = "panel24";
-            panel24.Size = new Size(370, 33);
+            panel24.Size = new Size(370, 39);
             panel24.TabIndex = 4;
             // 
-            // textBox6
+            // txtLoaikham
             // 
-            textBox6.Location = new Point(123, 5);
-            textBox6.Name = "textBox6";
-            textBox6.Size = new Size(199, 23);
-            textBox6.TabIndex = 2;
+            txtLoaikham.Location = new Point(109, 5);
+            txtLoaikham.Name = "txtLoaikham";
+            txtLoaikham.Size = new Size(199, 23);
+            txtLoaikham.TabIndex = 2;
             // 
             // label13
             // 
@@ -388,20 +395,20 @@
             // 
             // panel25
             // 
-            panel25.Controls.Add(textBox7);
+            panel25.Controls.Add(txtTrangthai);
             panel25.Controls.Add(label14);
             panel25.Dock = DockStyle.Fill;
-            panel25.Location = new Point(3, 198);
+            panel25.Location = new Point(3, 228);
             panel25.Name = "panel25";
-            panel25.Size = new Size(370, 33);
+            panel25.Size = new Size(370, 39);
             panel25.TabIndex = 5;
             // 
-            // textBox7
+            // txtTrangthai
             // 
-            textBox7.Location = new Point(123, 4);
-            textBox7.Name = "textBox7";
-            textBox7.Size = new Size(199, 23);
-            textBox7.TabIndex = 2;
+            txtTrangthai.Location = new Point(109, 3);
+            txtTrangthai.Name = "txtTrangthai";
+            txtTrangthai.Size = new Size(199, 23);
+            txtTrangthai.TabIndex = 2;
             // 
             // label14
             // 
@@ -409,24 +416,27 @@
             label14.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label14.Location = new Point(3, 7);
             label14.Name = "label14";
-            label14.Size = new Size(85, 17);
+            label14.Size = new Size(66, 17);
             label14.TabIndex = 1;
-            label14.Text = "Số điện thoại";
+            label14.Text = "Trạng thái";
             // 
             // panel26
             // 
+            panel26.Controls.Add(label17);
+            panel26.Controls.Add(txtGhichu);
             panel26.Dock = DockStyle.Fill;
-            panel26.Location = new Point(3, 237);
+            panel26.Location = new Point(3, 273);
             panel26.Name = "panel26";
-            panel26.Size = new Size(370, 81);
+            panel26.Size = new Size(370, 41);
             panel26.TabIndex = 6;
             // 
             // panel18
             // 
+            panel18.Controls.Add(btnThem);
             panel18.Controls.Add(button5);
-            panel18.Controls.Add(button4);
+            panel18.Controls.Add(btnLuu);
             panel18.Dock = DockStyle.Bottom;
-            panel18.Location = new Point(0, 349);
+            panel18.Location = new Point(0, 345);
             panel18.Name = "panel18";
             panel18.Size = new Size(378, 34);
             panel18.TabIndex = 1;
@@ -441,16 +451,17 @@
             button5.Text = "Hủy";
             button5.UseVisualStyleBackColor = true;
             // 
-            // button4
+            // btnLuu
             // 
-            button4.BackColor = Color.FromArgb(0, 123, 255);
-            button4.FlatStyle = FlatStyle.Flat;
-            button4.Location = new Point(219, 4);
-            button4.Name = "button4";
-            button4.Size = new Size(75, 27);
-            button4.TabIndex = 2;
-            button4.Text = "Lưu";
-            button4.UseVisualStyleBackColor = false;
+            btnLuu.BackColor = Color.FromArgb(0, 123, 255);
+            btnLuu.FlatStyle = FlatStyle.Flat;
+            btnLuu.ForeColor = Color.White;
+            btnLuu.Location = new Point(219, 4);
+            btnLuu.Name = "btnLuu";
+            btnLuu.Size = new Size(75, 27);
+            btnLuu.TabIndex = 2;
+            btnLuu.Text = "Lưu";
+            btnLuu.UseVisualStyleBackColor = false;
             // 
             // panel17
             // 
@@ -475,14 +486,15 @@
             // 
             panel3.BorderStyle = BorderStyle.FixedSingle;
             panel3.Dock = DockStyle.Bottom;
-            panel3.Location = new Point(0, 487);
+            panel3.Location = new Point(0, 483);
             panel3.Margin = new Padding(3, 2, 3, 2);
             panel3.Name = "panel3";
-            panel3.Size = new Size(927, 16);
+            panel3.Size = new Size(927, 20);
             panel3.TabIndex = 1;
             // 
             // panel2
             // 
+            panel2.Controls.Add(btnInDS);
             panel2.Controls.Add(label1);
             panel2.Controls.Add(panel6);
             panel2.Dock = DockStyle.Top;
@@ -554,9 +566,8 @@
             comboBox1.Location = new Point(87, 10);
             comboBox1.Margin = new Padding(3, 2, 3, 2);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(140, 23);
+            comboBox1.Size = new Size(141, 23);
             comboBox1.TabIndex = 2;
-            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // label5
             // 
@@ -585,7 +596,7 @@
             textBox2.Location = new Point(123, 8);
             textBox2.Margin = new Padding(3, 2, 3, 2);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(195, 26);
+            textBox2.Size = new Size(184, 26);
             textBox2.TabIndex = 2;
             // 
             // label4
@@ -744,6 +755,65 @@
             button2.Text = "🔍Tìm kiếm";
             button2.UseVisualStyleBackColor = false;
             // 
+            // label16
+            // 
+            label16.AutoSize = true;
+            label16.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label16.Location = new Point(247, 13);
+            label16.Name = "label16";
+            label16.Size = new Size(62, 17);
+            label16.TabIndex = 2;
+            label16.Text = "Số thứ tự";
+            // 
+            // txtStt
+            // 
+            txtStt.Location = new Point(315, 7);
+            txtStt.Name = "txtStt";
+            txtStt.Size = new Size(43, 23);
+            txtStt.TabIndex = 3;
+            // 
+            // txtGhichu
+            // 
+            txtGhichu.Location = new Point(109, 7);
+            txtGhichu.Multiline = true;
+            txtGhichu.Name = "txtGhichu";
+            txtGhichu.Size = new Size(202, 38);
+            txtGhichu.TabIndex = 0;
+            // 
+            // label17
+            // 
+            label17.AutoSize = true;
+            label17.Location = new Point(3, 15);
+            label17.Name = "label17";
+            label17.Size = new Size(48, 15);
+            label17.TabIndex = 4;
+            label17.Text = "Ghi chú";
+            // 
+            // btnInDS
+            // 
+            btnInDS.Anchor = AnchorStyles.Right;
+            btnInDS.FlatStyle = FlatStyle.Flat;
+            btnInDS.Location = new Point(848, 0);
+            btnInDS.Margin = new Padding(3, 2, 3, 2);
+            btnInDS.Name = "btnInDS";
+            btnInDS.Size = new Size(75, 27);
+            btnInDS.TabIndex = 5;
+            btnInDS.Text = "Xuất Excel";
+            btnInDS.UseVisualStyleBackColor = true;
+            // 
+            // btnThem
+            // 
+            btnThem.BackColor = Color.FromArgb(40, 167, 69);
+            btnThem.FlatStyle = FlatStyle.Flat;
+            btnThem.ForeColor = Color.White;
+            btnThem.Location = new Point(138, 4);
+            btnThem.Margin = new Padding(3, 2, 3, 2);
+            btnThem.Name = "btnThem";
+            btnThem.Size = new Size(75, 27);
+            btnThem.TabIndex = 7;
+            btnThem.Text = "➕Thêm";
+            btnThem.UseVisualStyleBackColor = false;
+            // 
             // UCQuanlycakham
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -774,6 +844,8 @@
             panel24.PerformLayout();
             panel25.ResumeLayout(false);
             panel25.PerformLayout();
+            panel26.ResumeLayout(false);
+            panel26.PerformLayout();
             panel18.ResumeLayout(false);
             panel17.ResumeLayout(false);
             panel17.PerformLayout();
@@ -833,32 +905,38 @@
         private Panel panel19;
         private TableLayoutPanel tableLayoutPanel2;
         private Panel panel20;
-        private TextBox textBox3;
+        private TextBox txtMaBN;
         private Label label8;
         private Panel panel21;
-        private TextBox textBox4;
+        private TextBox txtMaCK;
         private Label label9;
         private Panel panel22;
-        private ComboBox comboBox3;
-        private DateTimePicker dateTimePicker3;
+        private ComboBox cbxGioitinh;
+        private DateTimePicker dtpNgaykham;
         private Label label11;
         private Label label10;
         private Panel panel23;
-        private TextBox textBox5;
+        private TextBox txtBsPhuTrach;
         private Label label12;
         private Panel panel24;
-        private TextBox textBox6;
+        private TextBox txtLoaikham;
         private Label label13;
         private Panel panel25;
-        private TextBox textBox7;
+        private TextBox txtTrangthai;
         private Label label14;
         private Panel panel26;
         private Panel panel18;
         private Panel panel17;
         private TextBox textBox1;
-        private Button button4;
+        private Button btnLuu;
         private Button button5;
         private Label label2;
         private Label label15;
+        private TextBox txtStt;
+        private Label label16;
+        private Label label17;
+        private TextBox txtGhichu;
+        private Button btnInDS;
+        private Button btnThem;
     }
 }

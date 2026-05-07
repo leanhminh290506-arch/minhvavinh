@@ -74,7 +74,7 @@ namespace QuanLyHoSoBenhNhan
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            fCheckemail checkemail = new fCheckemail();
+            fChecksdt checkemail = new fChecksdt();
             this.Hide();
             checkemail.ShowDialog();
             this.Show();

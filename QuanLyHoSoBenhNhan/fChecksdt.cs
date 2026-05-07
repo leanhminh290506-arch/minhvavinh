@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace QuanLyHoSoBenhNhan
 {
-    public partial class fCheckemail : Form
+    public partial class fChecksdt : Form
     {
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
         public static extern Int32 SendMessage(
@@ -19,14 +19,14 @@ IntPtr hWnd,
 int msg,
 int wParam,
 string lParam);
-        public fCheckemail()
+        public fChecksdt()
         {
             InitializeComponent();
         }
 
         private void fCheckemail_Load(object sender, EventArgs e)
         {
-            SendMessage(txtEmail.Handle, 0x1501, 0, "Email");
+            SendMessage(txtEmail.Handle, 0x1501, 0, "Số điện thoại");
         }
     }
 }
